@@ -43,8 +43,8 @@
       if (x64) document.getElementById('dl-mac-x64').href = x64;
       if (os === 'win' && win) setHero(win, 'Download for Windows');
       if (os === 'mac') {
-        var isArm = /arm/i.test(navigator.platform || '') || !x64;
-        var pick = isArm ? arm || x64 : x64 || arm;
+        // browsers report "MacIntel" on Apple silicon too, so the chip cannot be read here: the main button is the Apple silicon build, Intel is the second button
+        var pick = arm || x64;
         if (pick) setHero(pick, 'Download for macOS');
       }
     })
